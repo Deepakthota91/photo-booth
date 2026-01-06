@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Jersey Photo Booth</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- WELCOME -->
+        <div class="screen active" id="welcome">
+            <h1 class="title">Jersey<br>Photo<br>Booth</h1>
+            <p class="subtitle">TAP TO BEGIN YOUR EXPERIENCE</p>
+            <button class="primary" onclick="goStrip()">START</button>
+        </div>
+
+        <!-- STRIP -->
+        <div class="screen hidden" id="strip">
+            <h2>Choose Strip Type</h2>
+            <button class="select" onclick="selectStrip(2)">
+                <span>2 PIC STRIP</span>
+                <small>Quick & Classic</small>
+            </button>
+            <button class="select" onclick="selectStrip(6)">
+                <span>6 PIC STRIP</span>
+                <small>More Moments, More Fun</small>
+            </button>
+        </div>
+
+        <!-- COLOR -->
+        <div class="screen hidden" id="color">
+            <h2>Choose Style</h2>
+            <button class="select" onclick="selectColor('color')">
+                <span>COLOUR</span>
+                <small>Natural & Vibrant</small>
+            </button>
+            <button class="select" onclick="selectColor('mono')">
+                <span>MONO</span>
+                <small>Vintage Black & White</small>
+            </button>
+        </div>
+
+        <!-- READY -->
+        <div class="screen hidden" id="ready">
+            <div class="summary">
+                <p>Selected Options</p>
+                <h3 id="summaryText"></h3>
+            </div>
+            <button class="primary" onclick="startBooth()">CLICK TO START</button>
+            <p class="hint">Get ready! Camera starts immediately.</p>
+        </div>
+
+        <!-- PROCESSING -->
+        <div class="screen hidden" id="processing">
+            <div class="loader"></div>
+            <p>Please wait…</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

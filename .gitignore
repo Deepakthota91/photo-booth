@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Generated content
+Booth_Photos/
+booth_status.json
+qr.png
+
+# OS files
+.DS_Store
+
+# Design files
+*.psd

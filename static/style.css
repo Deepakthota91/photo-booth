@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Subtle animated glow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), transparent 60%);
+    animation: pulse 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+#app {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ✅ SCREEN BASE */
+.screen {
+    position: absolute;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+    pointer-events: none;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+}
+
+/* ✅ ACTIVE SCREEN */
+.screen.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* Typography */
+.title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 64px;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    color: #aaa;
+    margin: 20px 0 40px;
+}
+
+h2 {
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    border: none;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+    font-size: 22px;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.primary {
+    background: white;
+    color: black;
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.primary:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.select {
+    background: #111;
+    color: white;
+    border: 2px solid #444;
+    text-align: left;
+}
+
+.select span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    display: block;
+}
+
+.select small {
+    color: #aaa;
+}
+
+/* Summary */
+.summary {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.hint {
+    color: #888;
+}
+
+/* Loader */
+.loader {
+    width: 64px;
+    height: 64px;
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    border-top: 6px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
